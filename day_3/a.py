@@ -1,13 +1,9 @@
-dict = {}
-
 input_map = []
 BOX_EDGE = "#"
 with open("data.txt", "r", encoding="utf-8") as file:
     for line in file:
         line = line.strip()
         input_map.append([x for x in line])
-
-# they are squares so unless there is a grid below or to the left of it exit
 
 
 def get_row_nodes(ir, ic):
@@ -33,10 +29,6 @@ def print_map_with_highlight(tl, br):
         print(r)
 
 
-# print(get_row_nodes(2, 0))
-# print(get_col_nodes(2, 0))
-
-
 total_boxes = 0
 for ir, row in enumerate(input_map):
     for ic, cell_value in enumerate(row):
@@ -49,13 +41,8 @@ for ir, row in enumerate(input_map):
                 if check_if_node(sr, sc):
                     len_top = sc - ic
                     len_bottom = sr - ir
-                    # print(ir, ic, row_nodes, col_nodes)
-                    # print(
-                    #     len_top == len_bottom, [ir, ic], [sr, sc], len_top, len_bottom
-                    # )
-                    # print_map_with_highlight([ir, ic], [sr, sc])
+                    # check square
                     if len_top == len_bottom:
-                        # print([ir, ic], [sr, sc])
                         total_boxes += 1
 
 print(total_boxes)

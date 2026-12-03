@@ -1,5 +1,3 @@
-dict = {}
-
 input_map = []
 BOX_EDGE = "#"
 with open("data.txt", "r", encoding="utf-8") as file:
